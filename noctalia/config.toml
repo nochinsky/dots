@@ -132,6 +132,16 @@ mode             = "dark"
 # starship and fastfetch are left out on purpose: their community templates no
 # longer reproduce these greys. Both keep static colors, which is safe because
 # m3-monochrome yields (almost) the same palette for every wallpaper.
+#
+# Icons: Dux Icons, generated once with static dark tiles instead of through
+# the dux-icons-* templates (those use `primary` for the tile, which is pure
+# white here and far too loud). Lives in ~/.local/share/icons/dux-icons, set
+# in gsettings + gtk-*/settings.ini. To regenerate (e.g. after installing an
+# app it hasn't themed yet), with `paru -S dux-icons` installed:
+#   dux-icons --out ~/.local/share/icons/dux-icons --tile '#2a2a2a' --glyph '#e2e2e2' --files-style standard
+#   sed -i 's/^Inherits=hicolor$/Inherits=Adwaita,hicolor/' ~/.local/share/icons/dux-icons/index.theme
+# The sed matters: Dux ships almost no -symbolic icons, so GTK's UI icons
+# (back, close, menus) must fall back to Adwaita.
 [theme.templates]
 enable_builtin_templates   = true
 builtin_ids                = [ "niri", "kitty", "gtk3", "gtk4" ]
