@@ -3,17 +3,13 @@
 #
 
 # Login shells (including niri-session's) are noninteractive too, so PATH is
-# set before the interactive check. Entries are skipped if already present, so
-# sourcing this file twice does not duplicate them.
-for dots_path in "$HOME/.local/share/mise/shims" "$HOME/.local/bin"; do
-    case ":${PATH:-}:" in
-        *":$dots_path:"*) ;;
-        *) PATH="$dots_path${PATH:+:$PATH}" ;;
-    esac
-done
-unset dots_path
+# set before the interactive check. Skipped if already present, so sourcing
+# this file twice does not duplicate it. ~/.local/bin holds uv tools.
+case ":${PATH:-}:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) PATH="$HOME/.local/bin${PATH:+:$PATH}" ;;
+esac
 export PATH
-[[ ! -f "$HOME/.cargo/env" ]] || source "$HOME/.cargo/env"
 
 # Exported so child processes see them (git, crontab, sudoedit, ...). GUI apps
 # get them via ~/.config/environment.d/10-user.conf.
@@ -60,8 +56,3 @@ shopt -s histappend
 # fzf: fuzzy history (Ctrl+R) and file completion (Ctrl+T)
 [[ ! -f /usr/share/fzf/key-bindings.bash ]] || source /usr/share/fzf/key-bindings.bash
 [[ ! -f /usr/share/fzf/completion.bash ]] || source /usr/share/fzf/completion.bash
-
-# mise, if installed (its prompt hook preserves $?, so __prompt still sees it)
-if command -v mise >/dev/null 2>&1; then
-    eval "$(mise activate bash)"
-fi
