@@ -1,0 +1,57 @@
+# Static monochrome theme mirroring Noctalia's m3-monochrome palette
+# (surface #131313, outline #474747, on-surface #e2e2e2, error #ffb4ab).
+# Background is left empty so btop inherits kitty's background. Red is used
+# only where something is actually hot or urgent, as in the rest of the rice.
+
+theme[main_bg]=""
+theme[main_fg]="#e2e2e2"
+theme[title]="#ffffff"
+theme[hi_fg]="#ffffff"
+theme[selected_bg]="#474747"
+theme[selected_fg]="#ffffff"
+theme[inactive_fg]="#7d7d7d"
+theme[graph_text]="#c6c6c6"
+theme[meter_bg]="#474747"
+theme[proc_misc]="#c6c6c6"
+
+theme[cpu_box]="#474747"
+theme[mem_box]="#474747"
+theme[net_box]="#474747"
+theme[proc_box]="#474747"
+theme[div_line]="#474747"
+
+theme[temp_start]="#919191"
+theme[temp_mid]="#e2e2e2"
+theme[temp_end]="#ffb4ab"
+
+theme[cpu_start]="#7d7d7d"
+theme[cpu_mid]="#c6c6c6"
+theme[cpu_end]="#ffffff"
+
+theme[free_start]="#474747"
+theme[free_mid]="#7d7d7d"
+theme[free_end]="#919191"
+
+theme[cached_start]="#474747"
+theme[cached_mid]="#919191"
+theme[cached_end]="#c6c6c6"
+
+theme[available_start]="#474747"
+theme[available_mid]="#919191"
+theme[available_end]="#c6c6c6"
+
+theme[used_start]="#7d7d7d"
+theme[used_mid]="#c6c6c6"
+theme[used_end]="#ffffff"
+
+theme[download_start]="#474747"
+theme[download_mid]="#919191"
+theme[download_end]="#e2e2e2"
+
+theme[upload_start]="#474747"
+theme[upload_mid]="#919191"
+theme[upload_end]="#e2e2e2"
+
+theme[process_start]="#7d7d7d"
+theme[process_mid]="#c6c6c6"
+theme[process_end]="#ffffff"
