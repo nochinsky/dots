@@ -44,8 +44,8 @@ layout {
     background-color "transparent"
     gaps 10
 
-    // Grey focus ring; its color is overridden at the end of this file,
-    // after noctalia.kdl, so it isn't pure white.
+    // Grey focus ring; its color comes from focus-ring.kdl (included last,
+    // after noctalia.kdl), so it isn't pure white.
     focus-ring {
         width 2
     }
