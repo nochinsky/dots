@@ -1,6 +1,5 @@
--- Minimal Neovim config. Colors come from Noctalia: the `neovim` community
--- template writes lua/matugen.lua from the wallpaper palette and sends
--- SIGUSR1 to running instances so they re-theme live.
+-- Minimal Neovim config, no plugins. Uses Neovim's built-in default
+-- colorscheme; the background is cleared so kitty's (Noctalia's) shows through.
 
 vim.o.termguicolors = true
 vim.o.number = true
@@ -18,9 +17,11 @@ vim.o.undofile = true
 vim.o.laststatus = 3
 vim.o.fillchars = "eob: "
 
--- Native package manager (Neovim 0.12+); no plugin manager needed.
-vim.pack.add({ "https://github.com/RRethy/base16-nvim" })
-
--- Noctalia's hook looks for this exact line and appends it if missing.
-local ok, matugen = pcall(require, 'matugen')
-if ok then matugen.setup() end
+-- Let the terminal background show through, also after :colorscheme.
+local function clear_bg()
+  for _, g in ipairs({ "Normal", "NormalNC", "SignColumn", "EndOfBuffer" }) do
+    vim.api.nvim_set_hl(0, g, { bg = "NONE", fg = vim.api.nvim_get_hl(0, { name = g }).fg })
+  end
+end
+vim.api.nvim_create_autocmd("ColorScheme", { callback = clear_bg })
+clear_bg()

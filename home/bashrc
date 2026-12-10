@@ -25,7 +25,31 @@ export VISUAL=nvim
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
-PS1='[\u@\h \W]\$ '
+# Prompt: plain bash + git's own git-prompt.sh, no starship. Directory, git
+# branch and state, background jobs, then ❯ (red after a failed command), in
+# the same m3-monochrome greys as the rest of the rice.
+if [[ -f /usr/share/git/completion/git-prompt.sh ]]; then
+    source /usr/share/git/completion/git-prompt.sh
+    GIT_PS1_SHOWDIRTYSTATE=1      # * unstaged, + staged
+    GIT_PS1_SHOWUNTRACKEDFILES=1  # % untracked
+    GIT_PS1_SHOWUPSTREAM=auto     # < behind, > ahead, = in sync
+fi
+PROMPT_DIRTRIM=3
+
+__prompt() {
+    local status=$?
+    local fg='\[\e[38;2;226;226;226m\]' dim='\[\e[38;2;145;145;145m\]'
+    local red='\[\e[38;2;255;180;171m\]' bold='\[\e[1m\]' off='\[\e[0m\]'
+    local git='' jobs='' j
+    declare -F __git_ps1 >/dev/null && git=$(__git_ps1 ' %s')
+    j=($(jobs -p)); (( ${#j[@]} )) && jobs=" +${#j[@]}"
+    # Blank line between prompts, but not above the first one.
+    [[ -n ${__prompt_seen-} ]] && printf '\n'
+    __prompt_seen=1
+    PS1="$bold$fg\w$off$dim$git$jobs$off "
+    if (( status )); then PS1+="$red❯$off "; else PS1+="$fg❯$off "; fi
+}
+PROMPT_COMMAND=(__prompt)
 
 # History: large, no duplicates, appended (not overwritten) by each shell
 HISTSIZE=50000
@@ -37,10 +61,7 @@ shopt -s histappend
 [[ ! -f /usr/share/fzf/key-bindings.bash ]] || source /usr/share/fzf/key-bindings.bash
 [[ ! -f /usr/share/fzf/completion.bash ]] || source /usr/share/fzf/completion.bash
 
-# starship prompt and mise, each only if installed
-if command -v starship >/dev/null 2>&1; then
-    eval "$(starship init bash)"
-fi
+# mise, if installed (its prompt hook preserves $?, so __prompt still sees it)
 if command -v mise >/dev/null 2>&1; then
     eval "$(mise activate bash)"
 fi

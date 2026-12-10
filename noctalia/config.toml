@@ -122,31 +122,22 @@ mode             = "dark"
 #   niri         -> ~/.config/niri/noctalia.kdl
 #   kitty        -> ~/.config/kitty/themes/noctalia.conf
 #   gtk3 / gtk4  -> ~/.config/gtk-{3,4}.0/noctalia.css
-#   neovim       -> ~/.config/nvim/lua/matugen.lua (community template)
-#   telegram     -> ~/.config/telegram-desktop/themes/noctalia.tdesktop-theme
-#                   (community template; import once in Telegram -> Settings -> Chat Settings)
 #
 # kcolorscheme was dropped: no Qt platform theme (plasma-integration / qt6ct)
 # is installed, so nothing read the generated kdeglobals.
 #
-# starship and fastfetch are left out on purpose: their community templates no
-# longer reproduce these greys. Both keep static colors, which is safe because
-# m3-monochrome yields (almost) the same palette for every wallpaper.
+# fastfetch is left out on purpose: its community template no longer
+# reproduces these greys. It keeps static colors, which is safe because
+# m3-monochrome yields (almost) the same palette for every wallpaper. The bash
+# prompt (home/bashrc) hardcodes the same greys for the same reason.
 #
-# Icons: Dux Icons, generated once with static dark tiles instead of through
-# the dux-icons-* templates (those use `primary` for the tile, which is pure
-# white here and far too loud). Lives in ~/.local/share/icons/dux-icons, set
-# in gsettings + gtk-*/settings.ini. To regenerate (e.g. after installing an
-# app it hasn't themed yet), with `paru -S dux-icons` installed:
-#   dux-icons --out ~/.local/share/icons/dux-icons --tile '#2a2a2a' --glyph '#e2e2e2' --files-style standard
-#   sed -i 's/^Inherits=hicolor$/Inherits=Adwaita,hicolor/' ~/.local/share/icons/dux-icons/index.theme
-# The sed matters: Dux ships almost no -symbolic icons, so GTK's UI icons
-# (back, close, menus) must fall back to Adwaita.
+# No community templates: neovim uses its built-in colorscheme over kitty's
+# background, Telegram its built-in night theme, and icons are stock Adwaita.
 [theme.templates]
 enable_builtin_templates   = true
 builtin_ids                = [ "niri", "kitty", "gtk3", "gtk4" ]
-enable_community_templates = true
-community_ids              = [ "neovim", "telegram" ]
+enable_community_templates = false
+community_ids              = []
 
 # Wallpaper rotation (Mod+W / Mod+Shift+W) picks from this folder. The default
 # (empty) would be ~/Pictures itself, not the Wallpapers subfolder.
