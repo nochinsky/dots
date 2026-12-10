@@ -44,17 +44,22 @@ layout {
     background-color "transparent"
     gaps 10
 
-    // Thin ring around the focused window (colors come from noctalia.kdl).
+    // No focus ring: a pure-white outline was the loudest thing on screen.
+    // Focus is shown by depth instead (shadow below). noctalia.kdl still sets
+    // the ring colors, but colors alone don't turn it back on.
     focus-ring {
-        width 1
+        off
     }
 
-    // Soft drop shadows (color comes from noctalia.kdl).
+    // Soft drop shadows. The focused window casts a deeper shadow than the
+    // rest, which is what marks focus now that the ring is off.
     shadow {
         on
         softness 24
         spread 4
         offset x=0 y=5
+        color "#000000b0"
+        inactive-color "#00000040"
     }
 }
 
