@@ -1,0 +1,9 @@
+// Noctalia's active ring color is pure white (#ffffff), which was the loudest
+// thing on screen; this is the palette's outline grey. Urgent (red) and the
+// inactive color still come from noctalia.kdl.
+// Raise toward #c6c6c6 / #e2e2e2 if focus gets hard to spot.
+layout {
+    focus-ring {
+        active-color "#919191"
+    }
+}

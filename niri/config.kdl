@@ -44,15 +44,13 @@ layout {
     background-color "transparent"
     gaps 10
 
-    // No focus ring: a pure-white outline was the loudest thing on screen.
-    // Focus is shown by depth instead (shadow below). noctalia.kdl still sets
-    // the ring colors, but colors alone don't turn it back on.
+    // Grey focus ring; its color is overridden at the end of this file,
+    // after noctalia.kdl, so it isn't pure white.
     focus-ring {
-        off
+        width 2
     }
 
-    // Soft drop shadows. The focused window casts a deeper shadow than the
-    // rest, which is what marks focus now that the ring is off.
+    // Soft drop shadows; the focused window casts a deeper one.
     shadow {
         on
         softness 24
@@ -188,3 +186,7 @@ spawn-at-startup "noctalia"
 
 // Noctalia writes this file itself; colors follow the active palette.
 include "noctalia.kdl"
+
+// Overrides Noctalia's pure-white focus ring with a grey. Must be included
+// after noctalia.kdl to win (layout blocks only merge across files).
+include "focus-ring.kdl"
