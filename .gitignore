@@ -3,6 +3,8 @@
 # pulse, helium, telegram) stay out by default.
 /*
 !/.gitignore
+!/install.sh
+!/pkglist.txt
 
 !/btop/
 !/environment.d/
