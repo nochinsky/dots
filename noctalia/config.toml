@@ -33,12 +33,10 @@ timeout = 1200
 # if the same setting is later changed through the GUI.
 # ===========================================================================
 [bar.default]
-# Was a solid 34px slab at full opacity. Slimmer and frosted instead.
+# Translucent; Noctalia blurs behind it when the compositor supports
+# ext-background-effect-v1, so no blur setting is needed.
 thickness          = 32
 background_opacity = 0.72
-
-# Compositor blur is enabled by default; no explicit override is needed.
-# Noctalia requests blur when ext-background-effect-v1 is available.
 radius             = 14
 border             = "outline_variant"
 border_width       = 1
@@ -55,26 +53,15 @@ capsule_padding = 8
 
 # Widget lanes. A lane entry is either a widget name or "group:<id>", which
 # refers to one of the [[bar.default.capsule_group]] tables below.
-#
-# `wallpaper` was dropped from the start lane: Mod+W / Mod+Shift+W already
-# cycle and randomise the wallpaper, so the widget was a redundant capsule.
+# No wallpaper widget: Mod+W / Mod+Shift+W cover it.
 start  = [ "workspaces" ]
 center = [ "media", "clock" ]
 end    = [ "group:g1" ]
 
-# Capsule groups: several widgets rendered inside ONE shared capsule.
-#
-# These are normally authored by dragging widgets onto each other in
-# Settings -> Bar -> Bar Widgets, which writes them to the app-managed
-# ~/.local/state/noctalia/settings.toml. They were moved here deliberately so
-# the whole bar -- appearance, lanes AND grouping -- lives in this one file and
-# survives a reinstall or a dotfiles migration. The settings.toml copies were
-# deleted.
-#
-# Caveat: settings.toml still merges last and wins. If you edit grouping in the
-# GUI, Noctalia writes a fresh group table there, which overrides these and
-# makes them inert. Re-running the move (or deleting that block from
-# settings.toml) restores this file as the source of truth.
+# Capsule group: several widgets inside one shared capsule. Kept here rather
+# than in the GUI-managed ~/.local/state/noctalia/settings.toml so it survives
+# a reinstall. That file merges last, so regrouping in the GUI overrides this;
+# delete the group it writes there to make this file win again.
 
 [[bar.default.capsule_group]]
 id                  = "g1"
@@ -91,27 +78,20 @@ accordion_direction = "end"
 # Widget fixes
 # ===========================================================================
 
-# The network widget defaults to show_label = true, which printed the entire
-# SSID ("The one with the WIFI new") across the bar. Icon only; the network
-# name still shows in the hover tooltip and in the control center.
+# Icon only; the SSID is in the tooltip and the control center.
 [widget.network]
 show_label = false
 
-# The media widget defaults to keeping its placeholder visible, which parked
-# "Nothing Playing" in the centre of the bar whenever nothing was playing.
+# Hide entirely instead of showing "Nothing Playing".
 [widget.media]
 hide_when_no_media = true
 
 # ===========================================================================
 # Theme: colors come from the wallpaper
 #
-# These used to live only in the GUI-managed ~/.local/state/noctalia/settings.toml,
-# so a fresh install fell back to the builtin palette with no templates applied.
-# Pinned here so the look survives a reinstall.
-#
-# m3-monochrome is what produced the greyscale palette in the generated files
-# (primary #ffffff, surface #131313); m3-content would give a green theme from
-# the current wallpaper.
+# Pinned here, not only in the GUI's settings.toml, so it survives a
+# reinstall. m3-monochrome gives the greyscale palette (primary #ffffff,
+# surface #131313).
 # ===========================================================================
 [theme]
 source           = "wallpaper"
@@ -123,16 +103,10 @@ mode             = "dark"
 #   foot         -> ~/.config/foot/themes/noctalia
 #   gtk3 / gtk4  -> ~/.config/gtk-{3,4}.0/noctalia.css
 #
-# kcolorscheme was dropped: no Qt platform theme (plasma-integration / qt6ct)
-# is installed, so nothing read the generated kdeglobals.
-#
-# fastfetch is left out on purpose: its community template no longer
-# reproduces these greys. It keeps static colors, which is safe because
-# m3-monochrome yields (almost) the same palette for every wallpaper. The bash
-# prompt (home/bashrc) hardcodes the same greys for the same reason.
-#
-# No community templates: neovim uses its built-in colorscheme over foot's
-# background, Telegram its built-in night theme, and icons are stock Adwaita.
+# Nothing else is templated. m3-monochrome yields (almost) the same greys for
+# every wallpaper, so btop, fastfetch and the bash prompt hardcode them; nvim,
+# Telegram and the icons use their stock themes. No Qt platform theme is
+# installed, so there is no kcolorscheme template.
 [theme.templates]
 enable_builtin_templates   = true
 builtin_ids                = [ "niri", "foot", "gtk3", "gtk4" ]
