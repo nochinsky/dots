@@ -2,17 +2,18 @@
 # ~/.bashrc
 #
 
-# Login shells (including niri-session's) are noninteractive too, so PATH is
-# set before the interactive check. Skipped if already present, so sourcing
-# this file twice does not duplicate it. ~/.local/bin holds uv tools.
+# The single place PATH and EDITOR are set. niri-session runs a login shell
+# (noninteractive, hence before the check below) and imports its environment
+# into systemd --user, so the whole graphical session gets them from here.
+# Skipped if already present, so sourcing this file twice does not duplicate
+# it. ~/.local/bin holds uv tools and local binaries.
 case ":${PATH:-}:" in
     *":$HOME/.local/bin:"*) ;;
     *) PATH="$HOME/.local/bin${PATH:+:$PATH}" ;;
 esac
 export PATH
 
-# Exported so child processes see them (git, crontab, sudoedit, ...). GUI apps
-# get them via ~/.config/environment.d/10-user.conf.
+# Exported so child processes see them (git, crontab, sudoedit, ...).
 export EDITOR=nvim
 export VISUAL=nvim
 
