@@ -120,7 +120,7 @@ mode             = "dark"
 
 # Templates that write the generated colors into the other configs in this repo:
 #   niri         -> ~/.config/niri/noctalia.kdl
-#   kitty        -> ~/.config/kitty/themes/noctalia.conf
+#   foot         -> ~/.config/foot/themes/noctalia
 #   gtk3 / gtk4  -> ~/.config/gtk-{3,4}.0/noctalia.css
 #
 # kcolorscheme was dropped: no Qt platform theme (plasma-integration / qt6ct)
@@ -131,11 +131,11 @@ mode             = "dark"
 # m3-monochrome yields (almost) the same palette for every wallpaper. The bash
 # prompt (home/bashrc) hardcodes the same greys for the same reason.
 #
-# No community templates: neovim uses its built-in colorscheme over kitty's
+# No community templates: neovim uses its built-in colorscheme over foot's
 # background, Telegram its built-in night theme, and icons are stock Adwaita.
 [theme.templates]
 enable_builtin_templates   = true
-builtin_ids                = [ "niri", "kitty", "gtk3", "gtk4" ]
+builtin_ids                = [ "niri", "foot", "gtk3", "gtk4" ]
 enable_community_templates = false
 community_ids              = []
 

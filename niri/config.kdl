@@ -151,7 +151,7 @@ window-rule {
 
 // Terminal: no solid background behind the focus ring.
 window-rule {
-    match app-id="kitty"
+    match app-id="foot"
     draw-border-with-background false
 }
 

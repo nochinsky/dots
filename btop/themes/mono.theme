@@ -1,6 +1,6 @@
 # Static monochrome theme mirroring Noctalia's m3-monochrome palette
 # (surface #131313, outline #474747, on-surface #e2e2e2, error #ffb4ab).
-# Background is left empty so btop inherits kitty's background. Red is used
+# Background is left empty so btop inherits foot's background. Red is used
 # only where something is actually hot or urgent, as in the rest of the rice.
 
 theme[main_bg]=""

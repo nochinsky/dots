@@ -1,5 +1,5 @@
 -- Minimal Neovim config, no plugins. Uses Neovim's built-in default
--- colorscheme; the background is cleared so kitty's (Noctalia's) shows through.
+-- colorscheme; the background is cleared so foot's (Noctalia's) shows through.
 
 vim.o.termguicolors = true
 vim.o.number = true
