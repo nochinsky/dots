@@ -65,7 +65,7 @@ end    = [ "group:g1" ]
 
 [[bar.default.capsule_group]]
 id                  = "g1"
-members             = [ "tray", "notifications", "network", "volume", "battery" ]
+members             = [ "tray", "notifications", "vpn", "network", "volume", "battery" ]
 fill                = "surface_container"
 opacity             = 0.6
 padding             = 8.0
@@ -81,6 +81,11 @@ accordion_direction = "end"
 # Icon only; the SSID is in the tooltip and the control center.
 [widget.network]
 show_label = false
+
+# Mullvad indicator from the local plugin below: red shield when the tunnel
+# is down, details on hover.
+[widget.vpn]
+type = "ektor/mullvad-status:status"
 
 # Hide entirely instead of showing "Nothing Playing".
 [widget.media]
@@ -126,3 +131,32 @@ enable_ddcutil = true
 # Passwordless via: sudo noctalia-greeter passwordless-sync enable <user>
 [shell.greeter_sync]
 auto_sync = true
+
+# ===========================================================================
+# Plugins
+#
+# Local plugins live in this repo under plugins/ and load through a path
+# source, so they survive a reinstall like everything else here.
+# ===========================================================================
+[plugins]
+enabled = [ "ektor/mullvad-status" ]
+
+# Declaring any source replaces Noctalia's built-in list, so the stock
+# official and community catalogs are restated here.
+[[plugins.source]]
+name     = "official"
+kind     = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled  = true
+
+[[plugins.source]]
+name     = "community"
+kind     = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled  = true
+
+[[plugins.source]]
+name     = "dotfiles"
+kind     = "path"
+location = "~/.config/noctalia/plugins"
+enabled  = true
