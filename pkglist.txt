@@ -21,6 +21,7 @@ gnome-keyring
 go
 greetd
 helium-browser-bin
+intel-media-driver
 intel-ucode
 iwd
 jq
@@ -60,6 +61,7 @@ telegram-desktop
 ttf-nerd-fonts-symbols-mono
 unzip
 uv
+vulkan-intel
 wget
 wireplumber
 wl-clipboard

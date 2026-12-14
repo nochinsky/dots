@@ -46,7 +46,10 @@ __prompt() {
     PS1="$bold$fg\w$off$dim$git$jobs$off "
     if (( status )); then PS1+="$red❯$off "; else PS1+="$fg❯$off "; fi
 }
-PROMPT_COMMAND=(__prompt)
+# history -a: write each command to ~/.bash_history as soon as it runs, so new
+# terminals see commands from ones that are still open and nothing is lost if
+# a terminal crashes. __prompt must stay first so it sees the exit status.
+PROMPT_COMMAND=(__prompt 'history -a')
 
 # History: large, no duplicates, appended (not overwritten) by each shell
 HISTSIZE=50000

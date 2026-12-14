@@ -26,8 +26,10 @@ input {
     // Warp the pointer to the newly focused window.
     warp-mouse-to-focus
 
-    // Focus follows the pointer.
-    focus-follows-mouse
+    // Focus follows the pointer, but never for a window that would have to
+    // scroll the view to be shown: grazing a half-visible column at the
+    // screen edge leaves the layout where it is.
+    focus-follows-mouse max-scroll-amount="0%"
 }
 
 // Pin the cursor so niri, GTK and XWayland all agree instead of falling back
