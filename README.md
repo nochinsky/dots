@@ -4,7 +4,7 @@ My Arch Linux dotfiles. I run niri with Noctalia and let the wallpaper pick the 
 
 Copy whatever you like.
 
-![My niri desktop](assets/desktop.webp)
+![My niri desktop](assets/screenshot.webp)
 
 ## What's here
 
