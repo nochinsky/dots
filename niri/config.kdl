@@ -177,7 +177,9 @@ include "noctalia/binds.kdl"
 spawn-at-startup "noctalia"
 
 // Noctalia writes this file itself; colors follow the active palette.
-include "noctalia.kdl"
+// Optional because it is gitignored: on a fresh install it doesn't exist until
+// Noctalia, which this config starts, has run once.
+include optional=true "noctalia.kdl"
 
 // Overrides Noctalia's pure-white focus ring with a grey. Must be included
 // after noctalia.kdl to win (layout blocks only merge across files).
