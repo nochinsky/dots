@@ -5,6 +5,9 @@
 !/.gitignore
 !/install.sh
 !/pkglist.txt
+!/README.md
+!/LICENSE
+!/assets/
 
 !/btop/
 !/etc/
