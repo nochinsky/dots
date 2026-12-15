@@ -15,6 +15,8 @@ Everything goes in `~/.config`, except `home/`.
 | `niri/` | Window manager: layout, animations, keybinds. Copy the whole folder, the files include each other |
 | `noctalia/` | Bar, launcher, lock screen, wallpaper colors |
 | `foot/` | Terminal |
+| `Thunar/` | File manager: a working "Open Terminal Here" |
+| `xdg-desktop-portal/` | "Open file" windows use GTK instead of Nautilus |
 | `gtk-3.0/`, `gtk-4.0/` | Wallpaper colors for GTK apps |
 | `fontconfig/` | Adwaita fonts, with the right Chinese, Japanese and Korean glyphs |
 | `home/` | Bash. Copy to `~/.bashrc` and `~/.bash_profile` |
@@ -25,7 +27,8 @@ Everything goes in `~/.config`, except `home/`.
 Back up your own configs first, this overwrites files with the same name.
 
 ```bash
-sudo pacman -Syu --needed git niri xwayland-satellite noctalia foot nautilus \
+sudo pacman -Syu --needed git niri xwayland-satellite noctalia foot \
+    thunar thunar-volman thunar-archive-plugin tumbler xarchiver gvfs \
     xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring adw-gtk-theme \
     pipewire pipewire-alsa pipewire-pulse wireplumber wl-clipboard \
     noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-nerd-fonts-symbols-mono
@@ -34,12 +37,20 @@ git clone --depth 1 https://github.com/nochinsky/dots.git
 cd dots
 mkdir -p ~/.config/foot/themes
 touch ~/.config/foot/themes/noctalia  # foot needs it, Noctalia fills it in
-cp -r niri noctalia foot gtk-3.0 gtk-4.0 fontconfig ~/.config/
+cp -r niri noctalia foot Thunar xdg-desktop-portal gtk-3.0 gtk-4.0 fontconfig ~/.config/
 
 # run Noctalia as a service, so it restarts if it crashes
 systemctl --user link /usr/share/noctalia/assets/noctalia.service
 systemctl --user add-wants niri.service noctalia.service
+
+# folders and "show in folder" buttons open Thunar
+xdg-mime default thunar.desktop inode/directory
+mkdir -p ~/.local/share/dbus-1/services
+ln -s /usr/share/dbus-1/services/org.xfce.Thunar.FileManager1.service \
+    ~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service
 ```
+
+Nautilus still gets installed, because the GNOME portal depends on it. That portal is what makes screen sharing work.
 
 Then start `niri-session`. Wallpapers come from `~/Pictures`; pick another folder in the settings (Mod+I).
 

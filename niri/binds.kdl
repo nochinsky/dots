@@ -1,6 +1,6 @@
 binds {
     // App shortcuts
-    Mod+E repeat=false hotkey-overlay-title="File Manager" { spawn "nautilus"; }
+    Mod+E repeat=false hotkey-overlay-title="File Manager" { spawn "thunar"; }
 
     Ctrl+Shift+Escape repeat=false hotkey-overlay-title="Task Manager" { spawn "noctalia" "msg" "panel-toggle" "control-center" "system"; }
     // No workspace-rename bind yet (Noctalia doesn't expose one).

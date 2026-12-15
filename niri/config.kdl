@@ -129,15 +129,17 @@ window-rule {
     clip-to-geometry true
 }
 
-// GNOME apps (Nautilus etc.): no solid background behind the focus ring.
+// GNOME apps (Loupe etc.): no solid background behind the focus ring.
 window-rule {
     match app-id=r#"^org\.gnome\."#
     draw-border-with-background false
 }
 
-// File manager opens floating.
+// File manager and "open file" windows open floating. Thunar calls itself
+// "Thunar" instead of "thunar" when another app starts it ("show in folder").
 window-rule {
-    match app-id=r#"^org\.gnome\.Nautilus$"#
+    match app-id="^[Tt]hunar$"
+    match app-id="^xdg-desktop-portal-gtk$"
     open-floating true
 }
 
