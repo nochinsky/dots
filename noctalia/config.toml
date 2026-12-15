@@ -9,6 +9,9 @@ tint_intensity = 0.3
 # Use Noctalia's own polkit agent (polkit-gnome not needed).
 [shell]
 polkit_agent = true
+# Every app opened from Noctalia gets its own systemd unit. Otherwise apps count
+# as part of noctalia.service, and a restart after a crash would close them too.
+launch_apps_as_systemd_services = true
 
 # Idle: screen off at 20 minutes; never locks, never suspends on idle.
 [idle]

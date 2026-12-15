@@ -35,6 +35,10 @@ cd dots
 mkdir -p ~/.config/foot/themes
 touch ~/.config/foot/themes/noctalia  # foot needs it, Noctalia fills it in
 cp -r niri noctalia foot gtk-3.0 gtk-4.0 fontconfig ~/.config/
+
+# run Noctalia as a service, so it restarts if it crashes
+systemctl --user link /usr/share/noctalia/assets/noctalia.service
+systemctl --user add-wants niri.service noctalia.service
 ```
 
 Then start `niri-session`. Wallpapers come from `~/Pictures`; pick another folder in the settings (Mod+I).
