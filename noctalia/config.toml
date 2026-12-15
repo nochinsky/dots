@@ -112,17 +112,3 @@ enable_builtin_templates   = true
 builtin_ids                = [ "niri", "foot", "gtk3", "gtk4" ]
 enable_community_templates = false
 community_ids              = []
-
-# Wallpaper rotation (Mod+W / Mod+Shift+W) picks from this folder. The default
-# (empty) would be ~/Pictures itself, not the Wallpapers subfolder.
-[wallpaper]
-directory = "/home/ektor/Pictures/Wallpapers"
-
-# Brightness for external monitors over DDC/CI (needs the ddcutil package).
-[brightness]
-enable_ddcutil = true
-
-# Keep the Noctalia Greeter login screen in step with the wallpaper and palette.
-# Passwordless via: sudo noctalia-greeter passwordless-sync enable <user>
-[shell.greeter_sync]
-auto_sync = true
