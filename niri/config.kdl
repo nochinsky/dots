@@ -170,8 +170,8 @@ recent-windows {
     }
 }
 
-include "noctalia/outputs.kdl"
-include "noctalia/binds.kdl"
+include "outputs.kdl"
+include "binds.kdl"
 
 // Start Noctalia with the session.
 spawn-at-startup "noctalia"

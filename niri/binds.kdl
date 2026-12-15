@@ -58,8 +58,8 @@ binds {
     Mod+Shift+Page_Up { move-workspace-up; }
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
-    Alt+Print repeat=false { spawn "noctalia" "msg" "screenshot-region"; }
-    Alt+XF86Launch1 repeat=false { spawn "noctalia" "msg" "screenshot-region"; }
+    Alt+Print repeat=false { spawn "noctalia" "msg" "screenshot-window"; }
+    Alt+XF86Launch1 repeat=false { spawn "noctalia" "msg" "screenshot-window"; }
     Mod+BracketLeft { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
     Mod+C { center-column; }

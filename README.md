@@ -30,7 +30,7 @@ sudo pacman -Syu --needed git niri xwayland-satellite noctalia foot nautilus \
     pipewire pipewire-alsa pipewire-pulse wireplumber wl-clipboard \
     noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-nerd-fonts-symbols-mono
 
-git clone https://github.com/nochinsky/dots.git
+git clone --depth 1 https://github.com/nochinsky/dots.git
 cd dots
 mkdir -p ~/.config/foot/themes
 touch ~/.config/foot/themes/noctalia  # foot needs it, Noctalia fills it in
@@ -38,6 +38,21 @@ cp -r niri noctalia foot gtk-3.0 gtk-4.0 fontconfig ~/.config/
 ```
 
 Then start `niri-session`. Wallpapers come from `~/Pictures`; pick another folder in the settings (Mod+I).
+
+The screen turns off after 20 minutes but never locks by itself. Lock it with Mod+L, or turn on the lock under `[idle.behavior.lock]` in `noctalia/config.toml`.
+
+## Keys
+
+Mod is the Super (Windows) key. The rest are in `niri/binds.kdl`.
+
+| Keys | What it does |
+| :--- | :--- |
+| Mod+Return | Terminal |
+| Mod+Space | App launcher |
+| Mod+Q | Close window |
+| Mod+Tab | Overview |
+| Mod+I | Settings |
+| Mod+Shift+/ | Show the shortcuts |
 
 ## Credits
 
