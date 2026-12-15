@@ -16,7 +16,7 @@ Everything goes in `~/.config`, except `home/`.
 | `noctalia/` | Bar, launcher, lock screen, wallpaper colors |
 | `foot/` | Terminal |
 | `Thunar/` | File manager: a working "Open Terminal Here" |
-| `xdg-desktop-portal/` | "Open file" windows use GTK instead of Nautilus |
+| `xdg-desktop-portal/` | "Open file" windows use GTK instead of Nautilus, screen sharing uses niri-screenshare |
 | `gtk-3.0/`, `gtk-4.0/` | Wallpaper colors for GTK apps |
 | `fontconfig/` | Adwaita fonts, with the right Chinese, Japanese and Korean glyphs |
 | `home/` | Bash. Copy to `~/.bashrc` and `~/.bash_profile` |
@@ -32,6 +32,7 @@ sudo pacman -Syu --needed git niri xwayland-satellite noctalia foot \
     xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring adw-gtk-theme \
     pipewire pipewire-alsa pipewire-pulse wireplumber wl-clipboard \
     noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-nerd-fonts-symbols-mono
+paru -S niri-screenshare  # screen sharing, from the AUR
 
 git clone --depth 1 https://github.com/nochinsky/dots.git
 cd dots
@@ -50,7 +51,7 @@ ln -s /usr/share/dbus-1/services/org.xfce.Thunar.FileManager1.service \
     ~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service
 ```
 
-Nautilus still gets installed, because the GNOME portal depends on it. That portal is what makes screen sharing work.
+Don't want an AUR package? Skip niri-screenshare and change `ScreenCast=niri` to `ScreenCast=gnome` in `xdg-desktop-portal/portals.conf`. The GNOME portal is also why Nautilus still gets installed.
 
 Then start `niri-session`. Wallpapers come from `~/Pictures`; pick another folder in the settings (Mod+I).
 
