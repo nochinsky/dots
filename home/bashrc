@@ -22,9 +22,9 @@ export VISUAL=nvim
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
-# Prompt: plain bash + git's own git-prompt.sh, no starship. Directory, git
-# branch and state, background jobs, then ❯ (red after a failed command), in
-# the same m3-monochrome greys as the rest of the rice.
+# Prompt: plain bash + git's own git-prompt.sh. Directory, git branch and state,
+# Python venv, background jobs, then ❯ (red after a failed command), in the same
+# m3-monochrome greys as the rest of the desktop.
 if [[ -f /usr/share/git/completion/git-prompt.sh ]]; then
     source /usr/share/git/completion/git-prompt.sh
     GIT_PS1_SHOWDIRTYSTATE=1      # * unstaged, + staged
@@ -37,13 +37,17 @@ __prompt() {
     local status=$?
     local fg='\[\e[38;2;226;226;226m\]' dim='\[\e[38;2;145;145;145m\]'
     local red='\[\e[38;2;255;180;171m\]' bold='\[\e[1m\]' off='\[\e[0m\]'
-    local git='' jobs='' j
-    declare -F __git_ps1 >/dev/null && git=$(__git_ps1 ' %s')
+    local jobs='' j
+    # Bash expands PS1 again when it draws it, so a branch named $(cmd) would run
+    # cmd. PS1 therefore refers to these two by name instead of containing them.
+    __prompt_git='' __prompt_venv=''
+    declare -F __git_ps1 >/dev/null && __prompt_git=$(__git_ps1 ' %s')
+    [[ -n ${VIRTUAL_ENV-} ]] && __prompt_venv=" (${VIRTUAL_ENV_PROMPT:-${VIRTUAL_ENV##*/}})"
     j=($(jobs -p)); (( ${#j[@]} )) && jobs=" +${#j[@]}"
     # Blank line between prompts, but not above the first one.
     [[ -n ${__prompt_seen-} ]] && printf '\n'
     __prompt_seen=1
-    PS1="$bold$fg\w$off$dim$git$jobs$off "
+    PS1="$bold$fg\w$off$dim\${__prompt_git}\${__prompt_venv}$jobs$off "
     if (( status )); then PS1+="$red❯$off "; else PS1+="$fg❯$off "; fi
 }
 # history -a: write each command to ~/.bash_history as soon as it runs, so new
@@ -51,7 +55,8 @@ __prompt() {
 # a terminal crashes. __prompt must stay first so it sees the exit status.
 PROMPT_COMMAND=(__prompt 'history -a')
 
-# History: large, no duplicates, appended (not overwritten) by each shell
+# History: large, appended (not overwritten) by each shell, no duplicates within
+# a session (the file itself can still hold some, because of history -a)
 HISTSIZE=50000
 HISTFILESIZE=50000
 HISTCONTROL=ignoreboth:erasedups
