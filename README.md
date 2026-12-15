@@ -16,7 +16,7 @@ Everything goes in `~/.config`, except `home/`.
 | `noctalia/` | Bar, launcher, lock screen, wallpaper colors |
 | `foot/` | Terminal |
 | `Thunar/` | File manager: a working "Open Terminal Here" |
-| `xdg-desktop-portal/` | "Open file" windows use GTK instead of Nautilus, screen sharing uses niri-screenshare |
+| `xdg-desktop-portal/` | "Open file" windows use GTK, screen sharing uses niri-screenshare. No GNOME portal, so no Nautilus |
 | `gtk-3.0/`, `gtk-4.0/` | Wallpaper colors for GTK apps |
 | `fontconfig/` | Adwaita fonts, with the right Chinese, Japanese and Korean glyphs |
 | `home/` | Bash. Copy to `~/.bashrc` and `~/.bash_profile` |
@@ -29,7 +29,7 @@ Back up your own configs first, this overwrites files with the same name.
 ```bash
 sudo pacman -Syu --needed git niri xwayland-satellite noctalia foot \
     thunar thunar-volman thunar-archive-plugin tumbler xarchiver gvfs \
-    xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring adw-gtk-theme \
+    xdg-desktop-portal-gtk gnome-keyring adw-gtk-theme \
     pipewire pipewire-alsa pipewire-pulse wireplumber wl-clipboard \
     noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-nerd-fonts-symbols-mono
 paru -S niri-screenshare  # screen sharing, from the AUR
@@ -51,7 +51,7 @@ ln -s /usr/share/dbus-1/services/org.xfce.Thunar.FileManager1.service \
     ~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service
 ```
 
-Don't want an AUR package? Skip niri-screenshare and change `ScreenCast=niri` to `ScreenCast=gnome` in `xdg-desktop-portal/portals.conf`. The GNOME portal is also why Nautilus still gets installed.
+Don't want an AUR package? Install `xdg-desktop-portal-gnome` instead of niri-screenshare and change `ScreenCast=niri` to `ScreenCast=gnome` in `xdg-desktop-portal/portals.conf`. It brings Nautilus with it.
 
 Then start `niri-session`. Wallpapers come from `~/Pictures`; pick another folder in the settings (Mod+I).
 
