@@ -30,5 +30,7 @@
 /gtk-3.0/noctalia*.css
 /gtk-4.0/noctalia*.css
 
-# Settings for one machine only (wallpaper folder, monitor brightness, greeter).
+# Settings for one machine only (wallpaper folder, monitor brightness, greeter,
+# a graphics card niri should ignore).
 /noctalia/local.toml
+/niri/local.kdl

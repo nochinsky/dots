@@ -175,6 +175,10 @@ recent-windows {
 include "outputs.kdl"
 include "binds.kdl"
 
+// Settings for one machine only, such as a graphics card niri should ignore.
+// Gitignored, so it may not exist.
+include optional=true "local.kdl"
+
 // Noctalia is not started here: it runs as a systemd user service, so it comes
 // back by itself after a crash. Set up once with:
 //     systemctl --user link /usr/share/noctalia/assets/noctalia.service
