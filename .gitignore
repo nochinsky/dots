@@ -34,3 +34,7 @@
 # a graphics card niri should ignore).
 /noctalia/local.toml
 /niri/local.kdl
+
+# Sidebar bookmarks the GTK file picker and Thunar save. They point at folders on
+# this machine.
+/gtk-3.0/bookmarks
