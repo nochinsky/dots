@@ -74,4 +74,5 @@ Mod is the Super (Windows) key. The rest are in `niri/binds.kdl`.
 
 Wallpaper by RevanLord. [Wallhaven](https://wallhaven.cc/w/96l5xd)
 
-The configs are MIT licensed. The wallpaper and screenshot retain their original rights. [License](LICENSE)
+The configs are under [Apache 2.0 + NO CLAUDE](LICENSE): Apache 2.0 terms for everyone except Anthropic.
+The wallpaper is not covered; it keeps its original rights.
