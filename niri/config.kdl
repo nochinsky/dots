@@ -16,6 +16,8 @@ input {
 
     touchpad {
         tap
+        // Ignore the touchpad while typing, so a palm can't move the focus.
+        dwt
         natural-scroll
     }
 
@@ -46,10 +48,23 @@ layout {
     background-color "transparent"
     gaps 10
 
-    // Grey focus ring; its color comes from focus-ring.kdl (included last,
-    // after noctalia.kdl), so it isn't pure white.
+    // Grey instead of white, so the ring isn't the loudest thing on screen.
+    // Raise toward #c6c6c6 / #e2e2e2 if focus gets hard to spot.
     focus-ring {
         width 2
+        active-color "#919191"
+        inactive-color "#131313"
+        urgent-color "#ffb4ab"
+    }
+
+    tab-indicator {
+        active-color "#ffffff"
+        inactive-color "#d4d4d4"
+        urgent-color "#ffb4ab"
+    }
+
+    insert-hint {
+        color "#ffffff80"
     }
 
     // Soft drop shadows; the focused window casts a deeper one.
@@ -88,9 +103,10 @@ hotkey-overlay {
 // Ask apps to drop their own titlebars so niri draws the decorations.
 prefer-no-csd
 
+// Scrolling and resizing settle without overshooting (damping-ratio 1.0).
 animations {
     workspace-switch {
-        spring damping-ratio=0.72 stiffness=620 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=620 epsilon=0.0001
     }
     window-open {
         duration-ms 110
@@ -101,13 +117,13 @@ animations {
         curve "ease-out-quad"
     }
     horizontal-view-movement {
-        spring damping-ratio=0.82 stiffness=520 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=520 epsilon=0.0001
     }
     window-movement {
         spring damping-ratio=0.78 stiffness=430 epsilon=0.0001
     }
     window-resize {
-        spring damping-ratio=0.82 stiffness=480 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=480 epsilon=0.0001
     }
     config-notification-open-close {
         spring damping-ratio=0.70 stiffness=900 epsilon=0.001
@@ -164,6 +180,11 @@ debug {
 
 // Alt+Tab switches windows; Mod+Tab opens the overview.
 recent-windows {
+    highlight {
+        active-color "#ffffff"
+        urgent-color "#ffb4ab"
+    }
+
     binds {
         Alt+Tab         { next-window scope="output"; }
         Alt+Shift+Tab   { previous-window scope="output"; }
@@ -183,12 +204,3 @@ include optional=true "local.kdl"
 // back by itself after a crash. Set up once with:
 //     systemctl --user link /usr/share/noctalia/assets/noctalia.service
 //     systemctl --user add-wants niri.service noctalia.service
-
-// Noctalia writes this file itself; colors follow the active palette.
-// Optional because it is gitignored: on a fresh install it doesn't exist until
-// Noctalia has run once.
-include optional=true "noctalia.kdl"
-
-// Overrides Noctalia's pure-white focus ring with a grey. Must be included
-// after noctalia.kdl to win (layout blocks only merge across files).
-include "focus-ring.kdl"

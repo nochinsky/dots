@@ -17,6 +17,10 @@ export PATH
 export EDITOR=nvim
 export VISUAL=nvim
 
+# Settings for one machine only (extra PATH entries, ...). Not in the repo. Before
+# the interactive check, so the whole session gets them.
+[[ ! -f "$HOME/.bashrc.local" ]] || source "$HOME/.bashrc.local"
+
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 

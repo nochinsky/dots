@@ -90,7 +90,7 @@ show_label = false
 hide_when_no_media = true
 
 # ===========================================================================
-# Theme: colors come from the wallpaper
+# Theme: greys
 #
 # Pinned here, not only in the GUI's settings.toml, so it survives a
 # reinstall. m3-monochrome gives the greyscale palette (primary #ffffff,
@@ -101,17 +101,8 @@ source           = "wallpaper"
 wallpaper_scheme = "m3-monochrome"
 mode             = "dark"
 
-# Templates that write the generated colors into the other configs in this repo:
-#   niri         -> ~/.config/niri/noctalia.kdl
-#   foot         -> ~/.config/foot/themes/noctalia
-#   gtk3 / gtk4  -> ~/.config/gtk-{3,4}.0/noctalia.css
-#
-# Nothing else is templated. m3-monochrome yields (almost) the same greys for
-# every wallpaper, so btop, fastfetch and the bash prompt hardcode them; nvim,
-# Telegram and the icons use their stock themes. No Qt platform theme is
-# installed, so there is no kcolorscheme template.
+# No templates: m3-monochrome gives the same greys for every wallpaper, so niri,
+# foot, GTK, btop, fastfetch and the bash prompt have them written in directly.
 [theme.templates]
-enable_builtin_templates   = true
-builtin_ids                = [ "niri", "foot", "gtk3", "gtk4" ]
+enable_builtin_templates   = false
 enable_community_templates = false
-community_ids              = []
